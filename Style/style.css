@@ -1,0 +1,124 @@
+/* Import futuristic font */
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap");
+
+/* Root variables for consistency */
+:root {
+  --bg: #000000;
+  --neon-blue: #00f0ff;
+  --neon-soft: rgba(0, 240, 255, 0.6);
+  --text-dim: rgba(255, 255, 255, 0.6);
+  --border-glow: 0 0 8px var(--neon-soft), 0 0 16px var(--neon-soft);
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body */
+body {
+  background: var(--bg);
+  color: var(--neon-blue);
+  font-family: "Orbitron", sans-serif;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+}
+
+/* Layout */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* Headings */
+h1,
+h2,
+h3 {
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  text-shadow: 0 0 6px var(--neon-blue), 0 0 12px var(--neon-blue);
+}
+
+/* Paragraphs */
+p {
+  color: var(--text-dim);
+  margin-bottom: 16px;
+}
+
+/* Links */
+a {
+  color: var(--neon-blue);
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+a:hover {
+  text-shadow: 0 0 8px var(--neon-blue), 0 0 16px var(--neon-blue);
+}
+
+/* Neon box (use for logs/cards) */
+.neon-box {
+  border: 1px solid var(--neon-blue);
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--border-glow);
+  transition: 0.2s ease;
+}
+
+.neon-box:hover {
+  box-shadow: 0 0 12px var(--neon-blue), 0 0 24px var(--neon-blue);
+}
+
+/* Buttons */
+button {
+  background: transparent;
+  border: 1px solid var(--neon-blue);
+  color: var(--neon-blue);
+  padding: 10px 20px;
+  font-family: inherit;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  box-shadow: var(--border-glow);
+}
+
+/* Divider line */
+.divider {
+  height: 1px;
+  background: var(--neon-blue);
+  margin: 30px 0;
+  box-shadow: var(--border-glow);
+}
+
+/* Terminal-style text */
+.terminal {
+  font-family: monospace;
+  color: var(--neon-blue);
+  background: rgba(0, 240, 255, 0.05);
+  padding: 15px;
+  border-left: 3px solid var(--neon-blue);
+}
+
+/* Subtle scanline effect */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 240, 255, 0.02),
+    rgba(0, 240, 255, 0.02) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
